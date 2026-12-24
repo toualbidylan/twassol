@@ -1,0 +1,69 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body { @apply bg-blue font-sans text-ink antialiased; }
+  h1, h2, h3 { @apply font-display uppercase; }
+  [dir='rtl'] h1, [dir='rtl'] h2, [dir='rtl'] h3 { letter-spacing: 0; line-height: 1.35; }
+  :focus-visible { @apply outline outline-[3px] outline-offset-2 outline-sun; }
+  .paper-sheet :focus-visible { @apply outline-blue; }
+}
+
+@layer components {
+  .wrap { @apply mx-auto w-full max-w-6xl px-5 sm:px-8; }
+  .btn { @apply inline-flex min-h-[52px] items-center justify-center gap-2 px-7 py-2 font-display text-xl uppercase tracking-wide transition-transform hover:-translate-y-0.5; }
+  .btn-main { @apply btn bg-sun text-ink; }
+  .btn-line { @apply btn border-2 border-current; }
+  .h-page { @apply text-6xl leading-[.9] sm:text-8xl; }
+  .field { @apply block w-full min-h-[48px] rounded-none border-0 border-b-2 border-ink/30 bg-transparent px-1 py-2 text-lg focus:border-blue focus:bg-blue/5 focus:outline-none; }
+  .label { @apply mb-1 block text-sm font-medium text-muted; }
+  .chip { @apply min-h-[48px] border-2 border-ink px-4 py-2 font-semibold; }
+  .chip[aria-pressed='true'] { @apply bg-ink text-white; }
+  .chip-dark { @apply min-h-[48px] min-w-[64px] border-2 border-white/50 px-3 font-display text-2xl text-white; }
+  .chip-dark[aria-pressed='true'] { @apply border-sun bg-sun text-ink; }
+  /* bon de commande : bord perforé en haut et en bas */
+  .paper-sheet { @apply bg-white text-ink; position: relative; box-shadow: 10px 10px 0 #0d1030; }
+  .paper-sheet::before { content: ''; display: block; height: 14px; background: radial-gradient(circle, #1736d1 4px, transparent 4.5px) 0 0 / 18px 14px repeat-x; }
+}
+
+/* ---- la carte ---- */
+.card { container-type: inline-size; aspect-ratio: 85 / 55; width: 100%; background: #fdfdfc; color: #17181c;
+  box-shadow: 0 1px 2px rgb(0 0 0 / .14), 0 14px 30px -14px rgb(0 0 0 / .35); overflow: hidden; }
+.paper-brillant-350 { background: linear-gradient(115deg, #fff 40%, #eef1f6 52%, #fff 64%); }
+.card-inner { height: 100%; line-height: 1.3; text-align: start; }
+.c-front { display: flex; height: 100%; flex-direction: column; justify-content: space-between; padding: 8cqw; }
+.c-company { color: var(--ink); font-weight: 600; font-size: 4.4cqw; }
+.c-name { font-family: 'IBM Plex Sans', 'IBM Plex Sans Arabic', sans-serif; font-weight: 700; font-size: 7.6cqw; }
+.c-role { font-size: 3.9cqw; opacity: .75; }
+.c-contact { display: flex; justify-content: space-between; gap: 3cqw; font-size: 3.6cqw; }
+.c-classic .c-contact { border-top: .35cqw solid var(--ink); padding-top: 3cqw; }
+.c-centered { align-items: center; text-align: center; }
+.c-centered .c-company { text-transform: uppercase; letter-spacing: .14em; }
+[dir='rtl'] .c-centered .c-company { letter-spacing: 0; }
+.c-centered .c-contact { flex-direction: column; align-items: center; gap: 0; }
+.c-band { padding-top: 0; }
+.c-band .c-company { margin: 0 -8cqw; background: var(--ink); color: #fff; padding: 5cqw 8cqw; font-size: 4.8cqw; }
+.c-side { border-inline-start: 5cqw solid var(--ink); }
+.c-side .c-company { align-self: flex-end; }
+.c-back { display: flex; height: 100%; flex-direction: column; align-items: center; justify-content: center; gap: 5cqw;
+  background: var(--ink); color: #fff; padding: 8cqw; text-align: center; }
+.c-back-name { font-family: 'IBM Plex Sans', 'IBM Plex Sans Arabic', sans-serif; font-weight: 700; font-size: 7cqw; }
+.c-qr { display: grid; place-items: center; width: 24cqw; aspect-ratio: 1; background: #fff; color: #17181c; font-weight: 700; font-size: 6cqw; }
+
+/* ---- 3D ---- */
+.stage { perspective: 1100px; cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+.stage:active { cursor: grabbing; }
+.body3d { position: relative; aspect-ratio: 85 / 55; transform-style: preserve-3d; will-change: transform; }
+.face, .edge { position: absolute; inset: 0; }
+.face { backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.face .card { box-shadow: none; }
+.edge { background: #e9e9e4; box-shadow: 0 0 0 .5px #b9bbb6; }
+.edge-alt { background: #c6c8c3; }
+.shine { position: absolute; inset: 0; pointer-events: none; opacity: .35;
+  background: linear-gradient(105deg, transparent 35%, #fff 50%, transparent 65%) no-repeat;
+  background-size: 250% 100%; background-position: var(--shine, 50%) 0; mix-blend-mode: soft-light; }
+.shine-gloss { opacity: .85; mix-blend-mode: overlay; }
+.mark { font-family: 'Reem Kufi', sans-serif; font-size: clamp(7rem, 30vw, 25rem); line-height: 1; color: rgb(255 255 255 / .09);
+  position: absolute; inset-inline: 0; top: 2%; text-align: center; white-space: nowrap; pointer-events: none; user-select: none; }
+[dir='rtl'] h1, [dir='rtl'] h2, [dir='rtl'] h3, [dir='rtl'] .btn { font-family: 'Reem Kufi', sans-serif; }
